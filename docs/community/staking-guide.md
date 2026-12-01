@@ -10,7 +10,7 @@ Most staking programs are “stake, earn” and your APR mainly changes with tot
 
 1. **Season-based rewards:** Staking runs in Seasons (\~3 months). Each Season can introduce new reward components and rules.
 2. **Progression, not just timing:** Your rewards are designed to improve through consistent participation over multiple Seasons, not just by entering at the “right” time.
-3. **Commitment is recognized:** Season 1 can focus on early positioning, Season 2 can reward duration and consistency, and later Seasons can incorporate ecosystem participation (e.g., governance activity).
+3. **Stake amount and duration matter:** Whale Boost is based on how much HPP you stake, and Hold & Earn is based on how long you stay staked.
 
 #### Season roadmap
 
@@ -25,7 +25,6 @@ Most staking programs are “stake, earn” and your APR mainly changes with tot
 * Calculated via daily snapshot, based on consecutive staking time
 * Stacks on top of Season 1 bonuses
 
-**Season 3 (planned): DAO activity Credit**
+**Season 4: Staking rewards**
 
-* Rewards ecosystem participation (e.g., voting, proposals)
-* Contributions can translate into additional reward power
+Your Hold & Earn staking period carries over from previous seasons. Season 4 offers rewards in HPP and CHIP. Once claims open for a season, you can check your available rewards and claim each token separately in the [HPP Staking Portal](https://portal.hpp.io/staking/).
