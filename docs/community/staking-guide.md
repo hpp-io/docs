@@ -25,6 +25,10 @@ Most staking programs are “stake, earn” and your APR mainly changes with tot
 * Calculated via daily snapshot, based on consecutive staking time
 * Stacks on top of Season 1 bonuses
 
+**Season 3: CHIP staking rewards**
+
+Season 3 introduced CHIP as a staking reward alongside HPP.
+
 **Season 4: Staking rewards**
 
 Your Hold & Earn staking period carries over from previous seasons. Season 4 offers rewards in HPP and CHIP. Once claims open for a season, you can check your available rewards and claim each token separately in the [HPP Staking Portal](https://portal.hpp.io/staking/).
