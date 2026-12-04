@@ -123,7 +123,7 @@ Do **not** rely on setting `X-Payment-Rail` only through `defaultHeaders` — th
 
 ### Non-streaming
 
-Signing uses the x402 **upto** scheme (Permit2), not a plain EIP-3009 `transferWithAuthorization`. Implement `paymentSigner` with `@x402/core` + `@x402/evm` (for example `UptoEvmScheme`) and your wallet (server key, Privy, MetaMask, …). Asset, network, amount, and `payTo` come from `accepts[0]` in the 402 body — do not hardcode the token.
+Signing uses the x402 **upto** scheme (Permit2), not a plain EIP-3009 `transferWithAuthorization`. Implement `paymentSigner` with `@x402/core` + `@x402/evm` (for example `UptoEvmScheme`) and your wallet (server key, Privy, MetaMask, …). Asset, network, amount, and `payTo` come from the 402 `accepts` list — do not hardcode the token. `accepts[0]` is USDC.e. To pay with CHIP, keep only the House Chip entry before signing. See [Choose CHIP from accepts](../guides/x402-agent#choose-chip-from-accepts).
 
 ```bash
 npm install @hpprouter/sdk @x402/core @x402/evm viem

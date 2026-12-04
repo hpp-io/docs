@@ -9,7 +9,7 @@ import CodePanel from '@site/src/components/CodePanel';
 
 # Authentication
 
-HPP Router authenticates consumers with an API key. Billing can use the prepaid **quota** rail (default) or the optional x402 **wallet** rail for on-chain settlement (commonly USDC.e).
+HPP Router authenticates consumers with an API key. Billing can use the prepaid **quota** rail (default) or the optional x402 **wallet** rail for on-chain settlement (USDC.e or CHIP).
 
 ## Getting an API key
 
@@ -82,7 +82,7 @@ Quota and keyed wallet calls require an API key so Kong can identify the consume
 
 ## x402 Wallet
 
-When you send a request with `X-Payment-Rail: wallet`, the gateway uses the x402 protocol for payment authorization. If no payment signature is present for a paid model, the server responds with **`402`** and a `PAYMENT-REQUIRED` header (base64-encoded JSON). The JSON body includes an x402 `accepts` entry — typically `scheme` (`upto`), `asset`, `amount` (atomic/micro units), `payTo`, and `network`.
+When you send a request with `X-Payment-Rail: wallet`, the gateway uses the x402 protocol for payment authorization. If no payment signature is present for a paid model, the server responds with **`402`** and a `PAYMENT-REQUIRED` header (base64-encoded JSON). The JSON body includes an x402 `accepts` list — typically `scheme` (`upto`), `asset`, `amount` (atomic/micro units), `payTo`, and `network`. The default list is USDC.e, then CHIP. Both use 6 decimals and 1 unit = $1, so `amount` matches. Signing `accepts[0]` pays USDC.e. To pay with CHIP, keep only that entry — see [Choose CHIP from accepts](./guides/x402-agent#choose-chip-from-accepts).
 
 Retry once with the same request body plus `PAYMENT-SIGNATURE` (the gateway also accepts `X-PAYMENT`). Prefer [`@hpprouter/sdk`](./client-sdk/typescript#wallet-x402-payment-rail) with `paymentRail` + `paymentSigner` so this loop is automatic.
 

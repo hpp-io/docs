@@ -16,7 +16,9 @@ HPP Router meters token usage for every authenticated request. Billing uses one 
 | **Quota** (default) | Prepaid credit on the API key | `GET /api/quota-check`, default `GET /api/usage` |
 | **Wallet (x402)** | On-chain settlement after a signed request (`X-Payment-Rail: wallet`) | `GET /api/usage?rail=wallet` |
 
-All of these endpoints require an API key. Enabling the wallet rail on inference is described in [Authentication](../authentication#x402-wallet) and [Chat Completions — wallet](./chat-completions#basic-request-wallet). The payment asset is commonly USDC.e; the challenged `accepts[0].asset` (and on-chain settlement) is authoritative for a given deployment.
+All of these endpoints require an API key. Enabling the wallet rail on inference is described in [Authentication](../authentication#x402-wallet) and [Chat Completions — wallet](./chat-completions#basic-request-wallet). Wallet settlement accepts USDC.e or CHIP. The `accepts` entry you sign, and the on-chain settlement, are authoritative. `accepts[0]` remains USDC.e.
+
+For prepaid quota funding in the portal, use card top-up (TossPayments) or CHIP top-up (1 CHIP = 1 Credit). Credits are non-withdrawable and non-refundable.
 
 ## Check quota
 
@@ -106,6 +108,20 @@ curl "https://router.hpp.io/api/usage?rail=wallet" \
   "remaining": 87.5,
   "rail": "wallet",
   "spent_usdc_micro": 2500000,
+  "spent_by_asset": [
+    {
+      "asset_id": "usdc_e",
+      "symbol": "USDC.e",
+      "address": "0x<USDC_E_ADDRESS>",
+      "spent_micro": 1500000
+    },
+    {
+      "asset_id": "chip",
+      "symbol": "CHIP",
+      "address": "0x<CHIP_ADDRESS>",
+      "spent_micro": 1000000
+    }
+  ],
   "settle_success_count": 3,
   "settle_failed_count": 0,
   "requests": 42,
@@ -120,7 +136,8 @@ curl "https://router.hpp.io/api/usage?rail=wallet" \
 | `username` / `custom_id` | Optional identifiers (may be `null`). |
 | `quota` / `used` / `remaining` | Prepaid quota snapshot (always present). |
 | `rail` | Present when filtered, e.g. `"wallet"`. |
-| `spent_usdc_micro` | Total wallet-rail spend settled on-chain (atomic/micro units; field name is historical — commonly USDC.e). Present when `rail=wallet`. |
+| `spent_usdc_micro` | Combined wallet-rail spend in atomic/micro units. The field name is historical. USDC.e and CHIP are both 6 decimals and 1 unit = $1, so the sum is still a dollar total. Present when `rail=wallet`. |
+| `spent_by_asset` | The same total split by settled asset: `asset_id`, `symbol` (`USDC.e` or `CHIP`), `address`, and `spent_micro`. Present when `rail=wallet`. |
 | `settle_success_count` | Successful on-chain settlements (`rail=wallet`). Distinct from the initial HTTP **402** payment challenge. |
 | `settle_failed_count` | Failed settlements after an authorized request (`rail=wallet`). |
 | `requests` | Number of requests recorded (scoped by `rail` when set). |

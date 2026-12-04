@@ -82,7 +82,8 @@ When using [`hpprouter/auto`](../smart-routing), you may encounter:
 ## Handling guidance
 
 - **`401`** — fix your API key; do not retry blindly.
-- **`402`** — sign the x402 challenge and retry once; ensure the paying wallet holds the payment asset on the challenged network (commonly USDC.e on HPP — see [Networks & token](/x402/networks-and-token)). Prefer `@hpprouter/sdk` over hand-rolling the loop in the OpenAI SDK.
+- **`402`** — sign the x402 challenge and retry once; ensure the paying wallet holds USDC.e or CHIP on the challenged network (see [Networks & token](/x402/networks-and-token) and [Choose CHIP from accepts](./x402-agent#choose-chip-from-accepts)). Prefer `@hpprouter/sdk` over hand-rolling the loop in the OpenAI SDK.
+- **`402`** (asset mismatch) — if your flow requires CHIP but the challenge does not offer CHIP, treat that deployment as CHIP-unavailable and fail clearly instead of signing a different asset by fallback.
 - **`429`** — back off and retry for rate limits; for quota exhaustion, top up prepaid credit or switch to the wallet rail.
 - **`5xx`** with `retryable: true` — retry with exponential backoff.
 - **`5xx`** with `retryable: false` — surface the error; retrying will not help.

@@ -9,7 +9,7 @@ import CodePanel from '@site/src/components/CodePanel';
 
 # Models & Pricing
 
-HPP Router exposes models from multiple providers behind one OpenAI-compatible API. Billing is **token-based** at the resolved model's rates. You can pay with prepaid **quota** (default) or, for paid models, settle on-chain via the x402 **wallet** rail (commonly USDC.e; the challenged `accepts[0].asset` is authoritative).
+HPP Router exposes models from multiple providers behind one OpenAI-compatible API. Billing is **token-based** at the resolved model's rates. You can pay with prepaid **quota** (default) or, for paid models, settle on-chain via the x402 **wallet** rail. Wallet settlement accepts USDC.e or CHIP. `accepts[0]` is USDC.e; the challenged entry you sign is authoritative.
 
 ## Listing models
 
@@ -103,6 +103,20 @@ Specify a model as **`provider/model`**, or use the virtual smart-routing model:
 | `moonshotai/kimi-k2.6` | Moonshot Kimi. |
 | `ollama/gpt-oss:120b` | Local Ollama model (billed at $0). |
 | `ollama/solidity-master:2` | Solidity finetune model on a dedicated Ollama backend (billed at $0). |
+
+## Top up credits with CHIP
+
+Prepaid quota on an API key can be topped up from the [HPP Router portal](https://router.hpp.io) billing page. **1 CHIP = 1 Credit.**
+
+1. Open **Billing** and choose **Top up with CHIP**.
+2. Connect a wallet that holds CHIP on the same HPP network the portal is using (MetaMask).
+3. Enter a whole CHIP amount and sign. The signature is EIP-3009 `transferWithAuthorization`. The payer does not send an HPP gas transaction; settlement submits the authorized transfer to the Router receiving address.
+4. After that settlement transaction is confirmed, the same number of credits is added to the active account.
+5. One authorization is credited once. Top-up history labels the row as a CHIP top-up and links the transaction.
+
+Credits are non-withdrawable and non-refundable, and are not converted back to CHIP.
+
+Card top-up (TossPayments) on the same page is unchanged. The quota rail is funded by card top-up or CHIP top-up. USDC.e is not a quota top-up method; USDC.e is used on the x402 wallet rail when paying per request. Paying a single request from a wallet, without topping up, is the x402 wallet rail — see [Choose CHIP from accepts](./guides/x402-agent#choose-chip-from-accepts).
 
 ## How billing works
 
