@@ -144,5 +144,6 @@ When you request `hpprouter/auto`, billing uses the **resolved** model's pricing
 
 - `GET /api/quota-check` — check prepaid quota remaining for the authenticated consumer.
 - `GET /api/usage` — usage summary (requests, total tokens, total cost); use `?rail=wallet` for on-chain settlement fields.
+- `GET /api/limits` — quota snapshot plus minute/day request-budget estimates.
 
 See [Usage & Settlement](./guides/usage-and-settlement).

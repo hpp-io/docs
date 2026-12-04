@@ -63,6 +63,7 @@ The Bearer scheme is what most OpenAI-compatible SDKs send by default, which is 
 | `POST /llm/v1/chat/completions` | Required for quota/keyed wallet; **optional for [Agent (keyless)](./guides/x402-agent)** | [Chat completions](./guides/chat-completions) |
 | `POST /v1/images/generations` | Required for quota/keyed wallet; **optional for [Agent (keyless)](./guides/x402-agent)** | [Image generation](./guides/image-generation) |
 | `GET /api/usage` | Required | [Usage summary](./guides/usage-and-settlement) |
+| `GET /api/limits` | Required | [Quota + rate-limit estimates](./guides/usage-and-settlement#limits-snapshot) |
 | `GET /api/quota-check` | Required | [Check prepaid quota](./guides/usage-and-settlement#check-quota) |
 | `GET /api/audit` | Required | [List usage logs](./api-reference/consumer-api#get-apiaudit) |
 | `GET /api/logs/:logId/verify` | Required | [Verify an audit anchor](./api-reference/consumer-api#get-apilogslogidverify) |

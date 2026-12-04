@@ -256,6 +256,9 @@ console.log(models.data.data);
 const usage = await client.usage.get();
 console.log(usage.data);
 
+const limits = await client.limits.get();
+console.log(limits.data.rate_limit.minute.remaining_estimate);
+
 // Prepaid quota rail (still available alongside wallet settlement)
 const quota = await client.quota.check();
 console.log(quota.data);

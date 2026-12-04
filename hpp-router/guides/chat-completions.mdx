@@ -148,6 +148,6 @@ The `usage` block drives [billing](../models-and-pricing). When you use `hpprout
 
 - **`401`** — missing or invalid API key; on Agent path, also free-model rejection (`keyless_free_model_not_allowed`).
 - **`402`** — wallet / Agent payment challenge (`PAYMENT-REQUIRED`). Sign and retry once.
-- **`429`** — rate limit or prepaid **quota** exhaustion (not the normal wallet challenge).
+- **`429`** — rate limit or prepaid **quota** exhaustion (not the normal wallet challenge). For provider-side 429 responses, the error envelope normalizes to `error.code=rate_limit_exceeded` or `error.code=insufficient_quota`. Browser callers can also read `Retry-After` and `X-RateLimit-*` response headers.
 
 See [Errors](./errors) and [x402 Agent](./x402-agent) for details.
