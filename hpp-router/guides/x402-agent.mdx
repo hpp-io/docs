@@ -52,9 +52,34 @@ PAYMENT-SIGNATURE: <base64>
 
 (`X-PAYMENT` is also accepted.)
 
-Fund the paying wallet with the asset in `accepts[0]` (commonly USDC.e on HPP). See [Networks & token](/x402/networks-and-token).
+Fund the paying wallet with USDC.e or CHIP on the challenged network. `accepts[0]` is USDC.e. See [Choose CHIP from accepts](#choose-chip-from-accepts) and [Networks & token](/x402/networks-and-token).
 
 `resource.url` is the **public** gateway URL the agent should POST to (for catalog matching and settlement).
+
+## Choose CHIP from accepts
+
+The default `accepts` list is USDC.e, then CHIP. Both are 6 decimals and 1 unit = $1, so `amount` is the same micro value on each entry. Clients that sign `accepts[0]` keep paying USDC.e.
+
+| Network | CHIP `asset` |
+| --- | --- |
+| HPP Sepolia (`eip155:181228`) | `0x0Ac610E77ec39AB5c6B402B376548Ac02ACc5a48` |
+| HPP Mainnet (`eip155:190415`) | `0xEDFC8E6658561C97A3FFc966923d16C1c626083A` |
+
+CHIP's `extra.name` is `House Chip` and `extra.version` is `1`. The scheme stays `upto` (Permit2), the same scheme as USDC.e.
+
+To pay with CHIP, keep only that entry and sign the narrowed challenge:
+
+```ts showLineNumbers
+const chip = body.accepts.find((entry) => entry.extra?.name === 'House Chip');
+if (!chip) {
+  throw new Error('CHIP is not accepted by this deployment');
+}
+
+const chipChallenge = { ...body, accepts: [chip] };
+// Sign chipChallenge with UptoEvmScheme, then retry once with PAYMENT-SIGNATURE.
+```
+
+Match `extra.name` rather than pasting the token address. A deployment that overrides the payment asset may omit CHIP.
 
 ## Free models are rejected
 

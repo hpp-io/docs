@@ -16,7 +16,7 @@ https://router.hpp.io
 
 - **One API, many models.** Call OpenAI, Anthropic, Moonshot, or local Ollama models through one OpenAI-compatible endpoint. Switch models by changing a single `model` string.
 - **Smart routing.** Use the virtual model [`hpprouter/auto`](/hpp-router/smart-routing) and let the gateway pick a cost-appropriate model per request based on configurable rules.
-- **Flexible billing** — Track usage on the default prepaid **quota** rail, or settle paid models on-chain with the x402 **wallet** rail (`X-Payment-Rail: wallet`). The default payment asset is USDC.e (deployment-specific assets may differ).
+- **Flexible billing** — Track usage on the default prepaid **quota** rail, or settle paid models on-chain with the x402 **wallet** rail (`X-Payment-Rail: wallet`). Quota can be topped up with a card or with CHIP (1 CHIP = 1 Credit). Wallet settlement accepts USDC.e or CHIP.
 - **Drop-in compatibility.** Existing OpenAI SDK code works by pointing the base URL at `https://router.hpp.io` and using your HPP Router API key.
 
 ## How a request flows

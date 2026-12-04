@@ -103,8 +103,10 @@ redirects here.
 Transitive advisories from the Docusaurus toolchain are pinned to patched versions
 via npm `overrides` in `package.json` (including `serialize-javascript`, `uuid`,
 `brace-expansion`, `mermaid`, `minimatch`, `nanoid`, `fast-uri`, `js-yaml`, `postcss`,
-`shell-quote`, `svgo`, `tinypool`, `webpack-dev-server`, `body-parser`, and `dompurify`). Most of these
+`shell-quote`, `svgo`, `tinypool`, `webpack-dev-server`, `body-parser`, `dompurify`,
+`cross-spawn`, `http-proxy-middleware`, and `websocket-driver`). Most of these
 packages are build-time or local-dev only and are **not present in the deployed static site**.
+`dompurify` is the exception: Mermaid bundles it into the site, so that override is a runtime fix.
 
 CI fails on **high/critical** advisories (`npx audit-ci --config audit-ci.jsonc`).
 Advisories that have no upstream fix are allowlisted one by one in `audit-ci.jsonc`, each
