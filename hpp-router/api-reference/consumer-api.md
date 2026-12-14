@@ -5,7 +5,7 @@ description: HPP Router Consumer API — OpenAI-compatible endpoints, schemas, a
 
 # API Reference
 
-HPP Router's request and response schemas are **OpenAI-compatible**, with HPP-specific extensions for smart routing headers and wallet payments (on-chain USDC.e). At a high level, you use the same patterns as the OpenAI Chat API — point your client at `https://router.hpp.io` and authenticate with your API key.
+HPP Router's request and response schemas are **OpenAI-compatible**, with HPP-specific extensions for smart routing headers and wallet payments (on-chain USDC.e or CHIP). At a high level, you use the same patterns as the OpenAI Chat API — point your client at `https://router.hpp.io` and authenticate with your API key.
 
 ## OpenAPI Specification
 
@@ -34,6 +34,7 @@ For live requests, use the [Router Playground](https://router.hpp.io/playground/
 | `GET` | `/llm/v1/models` | [List available models](#get-llmv1models) |
 | `POST` | `/v1/images/generations` | [Generate images](#post-v1imagesgenerations) |
 | `GET` | `/api/usage` | [Get current consumer usage](#get-apiusage) |
+| `GET` | `/api/limits` | [Get current consumer limits](#get-apilimits) |
 | `GET` | `/api/quota-check` | [Check prepaid quota](#get-apiquota-check) |
 | `GET` | `/api/audit` | [List usage logs](#get-apiaudit) |
 | `GET` | `/api/logs/:logId/verify` | [Verify an on-chain audit anchor](#get-apilogslogidverify) |
@@ -124,6 +125,23 @@ Usage summary for the authenticated consumer.
 **Errors:** `401`, `404`, `500`.
 
 See [Usage & Settlement](../guides/usage-and-settlement).
+
+---
+
+## `GET /api/limits`
+
+Quota snapshot and request rate-limit estimates for the authenticated consumer.
+
+**Response `200`** (`RateLimitStatusResponse`):
+- `consumer_id`, optional `username`/`custom_id`
+- `quota`: `{ limit, used, remaining }`
+- `rate_limit`: estimate blocks for `minute` and `day` with `limit`, `used_estimate`, `remaining_estimate`, and optional `reset_at_estimate`
+
+`rate_limit` values are estimation fields from usage logs and are intended for client guidance. Kong's internal per-consumer counters remain the source of truth for enforcement.
+
+**Errors:** `401`, `404`, `500`.
+
+See [Usage & Settlement](../guides/usage-and-settlement#limits-snapshot).
 
 ---
 

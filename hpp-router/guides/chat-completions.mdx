@@ -25,7 +25,7 @@ HPP Router supports prepaid quota, keyed x402 wallet, and a **keyless Agent** pa
 | **Wallet (x402)** | API key + `X-Payment-Rail: wallet` | On-chain settlement per request |
 | **Agent (keyless)** | **No API key** | Autonomous agents / `hpp-x402` — see [x402 Agent](./x402-agent) |
 
-On the wallet or Agent path, paid models typically return **`402`** until you attach a payment signature. On Agent, free or zero-price models are rejected (`keyless_free_model_not_allowed`).
+On the wallet or Agent path, paid models typically return **`402`** until you attach a payment signature. The challenge accepts **USDC.e or CHIP**. `accepts[0]` is USDC.e; to pay with CHIP, see [Choose CHIP from accepts](./x402-agent#choose-chip-from-accepts). Prepaid credits can also be topped up with CHIP (1 CHIP = 1 Credit) from the portal — see [Top up credits with CHIP](../models-and-pricing#top-up-credits-with-chip). On Agent, free or zero-price models are rejected (`keyless_free_model_not_allowed`).
 
 See [Authentication](../authentication) for key schemes, [TypeScript SDK — Wallet](../client-sdk/typescript#wallet-x402-payment-rail) for the keyed SDK loop, and [x402 Agent (keyless)](./x402-agent) for no-API-key agents.
 
@@ -148,6 +148,6 @@ The `usage` block drives [billing](../models-and-pricing). When you use `hpprout
 
 - **`401`** — missing or invalid API key; on Agent path, also free-model rejection (`keyless_free_model_not_allowed`).
 - **`402`** — wallet / Agent payment challenge (`PAYMENT-REQUIRED`). Sign and retry once.
-- **`429`** — rate limit or prepaid **quota** exhaustion (not the normal wallet challenge).
+- **`429`** — rate limit or prepaid **quota** exhaustion (not the normal wallet challenge). For provider-side 429 responses, the error envelope normalizes to `error.code=rate_limit_exceeded` or `error.code=insufficient_quota`. Browser callers can also read `Retry-After` and `X-RateLimit-*` response headers.
 
 See [Errors](./errors) and [x402 Agent](./x402-agent) for details.

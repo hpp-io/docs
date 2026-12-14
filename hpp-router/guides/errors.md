@@ -14,7 +14,7 @@ HPP Router returns standard HTTP status codes and a JSON error envelope. Handle 
 | `400` | Bad Request | Malformed body, or an unroutable/unsupported model. |
 | `401` | Unauthorized | Missing or invalid API key; or Agent (keyless) called a free/zero-price model (`keyless_free_model_not_allowed`). See [Authentication](../authentication) and [x402 Agent](./x402-agent). |
 | `402` | Payment Required | Wallet rail (`X-Payment-Rail: wallet`) or **Agent (keyless)** needs an x402 signature. Response includes `PAYMENT-REQUIRED` (and aliases) plus a JSON body with `accepts`. Sign and retry with `PAYMENT-SIGNATURE` (or `X-PAYMENT`). See [Authentication — x402 Wallet](../authentication#x402-wallet) and [x402 Agent](./x402-agent). |
-| `429` | Too Many Requests / Quota exhausted | Rate limit hit, or prepaid **quota** insufficient. This is not the normal wallet-rail payment challenge (that is `402`). |
+| `429` | Too Many Requests / Quota exhausted | Rate limit hit, or prepaid **quota** insufficient. This is not the normal wallet-rail payment challenge (that is `402`). Upstream/provider 429 errors are normalized to stable `error.code` values (`rate_limit_exceeded` or `insufficient_quota`). |
 | `500` | Internal Server Error | Unexpected gateway or upstream error. |
 | `503` | Service Unavailable | Wallet rail / facilitator not configured, or settlement could not proceed (fail-closed). |
 
@@ -82,7 +82,9 @@ When using [`hpprouter/auto`](../smart-routing), you may encounter:
 ## Handling guidance
 
 - **`401`** — fix your API key; do not retry blindly.
-- **`402`** — sign the x402 challenge and retry once; ensure the paying wallet holds the payment asset on the challenged network (commonly USDC.e on HPP — see [Networks & token](/x402/networks-and-token)). Prefer `@hpprouter/sdk` over hand-rolling the loop in the OpenAI SDK.
+- **`402`** — sign the x402 challenge and retry once; ensure the paying wallet holds USDC.e or CHIP on the challenged network (see [Networks & token](/x402/networks-and-token) and [Choose CHIP from accepts](./x402-agent#choose-chip-from-accepts)). Prefer `@hpprouter/sdk` over hand-rolling the loop in the OpenAI SDK.
+- **`402`** (asset mismatch) — if your flow requires CHIP but the challenge does not offer CHIP, treat that deployment as CHIP-unavailable and fail clearly instead of signing a different asset by fallback.
 - **`429`** — back off and retry for rate limits; for quota exhaustion, top up prepaid credit or switch to the wallet rail.
+- **`429`** (browser clients) — inspect `Retry-After` and `X-RateLimit-*` headers from `/llm/v1/chat/completions` to decide retry timing and UI hints.
 - **`5xx`** with `retryable: true` — retry with exponential backoff.
 - **`5xx`** with `retryable: false` — surface the error; retrying will not help.

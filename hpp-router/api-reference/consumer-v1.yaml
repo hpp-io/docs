@@ -203,6 +203,26 @@ paths:
           $ref: "#/components/responses/ErrorResponse"
         "500":
           $ref: "#/components/responses/ErrorResponse"
+  /api/limits:
+    get:
+      operationId: getLimits
+      summary: Get current consumer limits
+      description: >
+        Quota snapshot and request rate-limit estimates for the authenticated consumer.
+        Rate-limit values are estimated from usage logs and should be treated as guidance.
+      responses:
+        "200":
+          description: Quota and rate-limit estimate summary for the authenticated consumer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitStatusResponse"
+        "401":
+          $ref: "#/components/responses/ErrorResponse"
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/ErrorResponse"
   /api/quota-check:
     get:
       operationId: checkQuota
@@ -609,6 +629,80 @@ components:
           description: >
             Dollar cost. For `rail=wallet`, reflects wallet-settled spend from
             usage logs rather than prepaid `used`.
+    QuotaLimitSnapshot:
+      type: object
+      required:
+        - limit
+        - used
+        - remaining
+      properties:
+        limit:
+          type: number
+          description: Prepaid credit/quota limit in USD.
+        used:
+          type: number
+          description: Prepaid credit/quota consumed in USD.
+        remaining:
+          type: number
+          description: Prepaid credit/quota remaining in USD.
+    RateLimitEstimateWindow:
+      type: object
+      required:
+        - limit
+        - used_estimate
+        - remaining_estimate
+      properties:
+        limit:
+          type: integer
+          description: Configured request limit for this window.
+        used_estimate:
+          type: integer
+          description: Estimated request count currently inside this window.
+        remaining_estimate:
+          type: integer
+          description: Estimated remaining requests in this window.
+        reset_at_estimate:
+          oneOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          description: Estimated time when one request slot becomes available.
+    RateLimitEstimate:
+      type: object
+      required:
+        - source
+        - minute
+        - day
+      properties:
+        source:
+          type: string
+          description: Source used to compute the estimate.
+          example: usage_logs_estimate
+        minute:
+          $ref: "#/components/schemas/RateLimitEstimateWindow"
+        day:
+          $ref: "#/components/schemas/RateLimitEstimateWindow"
+    RateLimitStatusResponse:
+      type: object
+      required:
+        - consumer_id
+        - quota
+        - rate_limit
+      properties:
+        consumer_id:
+          type: string
+        username:
+          oneOf:
+            - type: string
+            - type: "null"
+        custom_id:
+          oneOf:
+            - type: string
+            - type: "null"
+        quota:
+          $ref: "#/components/schemas/QuotaLimitSnapshot"
+        rate_limit:
+          $ref: "#/components/schemas/RateLimitEstimate"
     QuotaCheckResponse:
       type: object
       required:
