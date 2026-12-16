@@ -22,6 +22,7 @@ const sidebars: SidebarsConfig = {
         'getting-started/network-information',
         'getting-started/hpp-contracts',
         'getting-started/connect-to-hpp',
+        'community/bridge',
       ],
     },
     {
@@ -38,7 +39,6 @@ const sidebars: SidebarsConfig = {
         'community/hpp-dao',
         'community/migration-guide',
         'community/staking-guide',
-        'community/bridge',
         'community/airdrop',
       ],
     },
@@ -58,7 +58,8 @@ const sidebars: SidebarsConfig = {
       collapsible: false,
       items: [
         {type: 'link', label: 'HPP Portal', href: 'https://portal.hpp.io/'},
-        {type: 'link', label: 'Arbitrum Bridge', href: 'https://bridge.arbitrum.io/?destinationChain=hpp-mainnet&sourceChain=ethereum'},
+        {type: 'link', label: 'Arbitrum Bridge (HPP Mainnet)', href: 'https://bridge.arbitrum.io/?destinationChain=hpp-mainnet&sourceChain=ethereum'},
+        {type: 'link', label: 'Superbridge (Base)', href: 'https://superbridge.app/?fromChainKey=eth&fromTokenAddress=0xe33fbE7584EB79e2673abe576B7AC8C0De62565c&toChainKey=base&toTokenAddress=0xE9BB73eD2EC7B9F0BE463ce8aF24f2cF0ae7CCE6'},
         {type: 'link', label: 'Superbridge (HPP Sepolia)', href: 'https://hpp-sepolia-turdrv0107-c8a38bf8f82a8de2.testnets.rollbridge.app/'},
         {type: 'link', label: 'Block Explorer', href: 'https://explorer.hpp.io/'},
         {type: 'link', label: 'HPP Sepolia Faucet', href: 'https://faucet.hpp.io/'},

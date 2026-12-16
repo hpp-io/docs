@@ -4,7 +4,7 @@ Stay plugged in to the HPP community. Whether you're coding agents, training mod
 
 **Join the Conversation**\
 \- Join discussions on [Telegram](https://t.me/aergoofficial)\
-\- Follow updates on [X (Twitter)](https://x.com/aergo_io) and [Medium](https://medium.com/aergo)
+\- Follow updates on [X (Twitter)](https://x.com/aergo_io) and the [HPP Blog](https://blog.hpp.io) (older posts are on [Medium](https://medium.com/aergo))
 
 **Get in Touch**\
 **-** Developers: devs@hpp.io \
