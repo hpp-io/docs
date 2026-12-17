@@ -1,37 +1,39 @@
+---
+description: How the HPP networks, the HPP Stack, and the HPP token fit together
+---
+
 # How HPP Works
 
-**HPP (House Party Protocol)** is a modular, multi-layer AI-native blockchain ecosystem designed to power intelligent, verifiable, and enterprise-grade applications. It unites the proven legacy of Aergo with the scalability, composability, and interoperability of Layer 2 architectures.
+HPP is a set of networks and products that let AI agents and applications pay, run inference, compute, record state, and deploy services as one continuous flow. This page explains how the pieces connect.
 
-Here’s how it all comes together:
+### 1. Networks
 
-### **1. Multi-Layer Architecture**
+**HPP Mainnet** is an Ethereum Layer 2 built on the Arbitrum Nitro Stack. State transitions and dispute resolution anchor to Ethereum, and AnyTrust keeps transaction data available at low cost. It is fully EVM-compatible, uses ETH as its gas token, and runs with [Conduit](https://www.conduit.xyz/) as its Rollup-as-a-Service provider.
 
-1\) HPP Mainnet (Arbitrum Orbit-based L2): the execution layer for AI agents, decentralized applications, and governance. Built on the ARB Stack, it delivers high throughput, low fees, and full EVM compatibility — ideal for real-time, data-intensive AI workloads and agent orchestration.
+**Base** is the first EVM-compatible network HPP is expanding to. The HPP token can be [bridged to Base](/community/bridge) today, and the products of the HPP Stack follow in stages, with a current target of Q1 2027 for the first group.
 
-2\) HPP Ethereum (L1): the settlement Layer that provides high-security finality, deep liquidity, and integration with the broader Ethereum DeFi ecosystem, anchoring the network’s trust model.
+### 2. The HPP Stack
 
-3\) HPP (AERGO Mainnet): the legacy layer that maintains enterprise and public-sector deployments, linking them directly to the AI-native economy without compromising compliance or operational continuity.
+An agent's work moves through the stack like this:
 
-### **2. AI-Native by Design**
+1. **Pay** — [x402](/x402) completes a payment per call with a single signature. [Smart Wallet](/smart-accounts) holds the funds and enforces the agent's spending limit onchain.
+2. **Infer** — [HPP Router](/hpp-router) sends each request to a suitable LLM.
+3. **Compute** — [Noösphere](/noosphere) lets a smart contract request off-chain computation and settles and verifies the result onchain.
+4. **Record** — [HPPLite](/readme/hpplite) records the application's data changes in order and anchors them onchain.
+5. **Deploy** — [somaro](https://somaro.ai) lets the agent publish the finished service itself, with no human account. [HPP Hub](/hub) is where people build apps by describing them.
 
-HPP is purpose-built for AI-first applications from verifiable off-chain inference to agent marketplaces and autonomous financial execution.
+### 3. A sovereign rollup for each service
 
-**The network integrates:**
+HPPLite is the center of the stack. An app chain anchors to its L2, and an L2 anchors to L1. In the same way, each HPPLite service anchors the state of its own database to a parent chain, which today is HPP Mainnet. The service gets an ordered, verifiable history without running a separate chain or node.
 
-1\) Noösphere: A verifiable compute framework for running heavy AI tasks, simulations, and inference pipelines off-chain. Results are returned on-chain to ensure that AI outputs are provably correct before use in smart contracts.
+Services deployed on somaro run on HPPLite, so their changes are recorded this way with nothing extra required from the app or the agent.
 
-2\) ArenAI: A coordination and monetization layer for AI agents that trade, invest, analyze, and interact autonomously within DeFi and other verticals.
+### 4. The HPP token
 
-This design enables HPP to serve as a trust layer for intelligent systems, combining off-chain AI performance with on-chain verifiability.
+HPP pays for HPP services, is staked for usage credits and season rewards, and carries voting power in the [HPP DAO](/community/hpp-dao). It is not used for gas. See [Tokenomics](/community/tokenomics).
 
-### 3. Data-Centric, Trust-Anchored Infrastructure
+### 5. Ecosystem partners
 
-At its core, HPP is built for secure, verifiable, and programmable data exchange.
+HPP’s architecture is co-developed and secured in collaboration with partners including BitGo, Conduit, Orbiter Finance, Aergo, AQT, Booost, and W3DB.
 
-* Tokenized datasets and AI models can be deployed, traded, and composed into new services.
-* Enterprise-grade privacy and compliance features enable public-private hybrid use cases.
-* Cross-domain interoperability ensures that AI agents can securely leverage data from multiple blockchains and off-chain sources.
-
-### 4. Powered by Strategic Ecosystem Partners
-
-HPP’s architecture is co-developed and secured in collaboration with partners including BitGo, Conduit, Orbiter Finance, Aergo, AQT, Booost, and W3DB, with AnyTrust DA supporting efficient data availability from day one.
+_Holding AERGO or AQT? See the_ [_Migration Guide_](/community/migration-guide) _to convert them to HPP._

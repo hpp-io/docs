@@ -6,7 +6,7 @@ description: HPP DAO Governance Framework
 
 ### What is HPP DAO?
 
-HPP DAO is the decentralized governance body of House Party Protocol, an AI-first blockchain and data infrastructure. It makes collective decisions on protocol operations, ecosystem direction, and resource allocation, strictly through predefined rules rather than the discretion of any single entity.
+HPP DAO is the decentralized governance body of House Party Protocol, an AI-first blockchain and data infrastructure. It makes collective decisions on protocol operations, ecosystem direction, and resource allocation, strictly through predefined rules rather than the discretion of any single entity. HPP DAO has been live since April 2026.
 
 As the protocol matures, HPP DAO ensures that decision-making remains decentralized, stakeholder interests remain aligned, and governance outcomes remain predictable for everyone involved.
 

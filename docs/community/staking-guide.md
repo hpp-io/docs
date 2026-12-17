@@ -31,4 +31,8 @@ Season 3 introduced CHIP as a staking reward alongside HPP.
 
 **Season 4: Staking rewards**
 
-Your Hold & Earn staking period carries over from previous seasons. Season 4 offers rewards in HPP and CHIP. Once claims open for a season, you can check your available rewards and claim each token separately in the [HPP Staking Portal](https://portal.hpp.io/staking/).
+Your Hold & Earn staking period carries over from previous seasons. Season 4 runs from December 1, 2026 to March 31, 2027 and offers rewards in HPP and CHIP. Once claims open for a season, you can check your available rewards and claim each token separately in the [HPP Staking Portal](https://portal.hpp.io/staking/).
+
+**Upcoming seasons**
+
+Season 5 is targeted for Q2 2027, followed by two three-month seasons, Season 6 and Season 7, in the second half of 2027. Dates may change and are announced in advance.

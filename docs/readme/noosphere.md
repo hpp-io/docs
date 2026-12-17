@@ -47,7 +47,7 @@ By serving as a decentralized coordination and verification layer for off-chain 
 
 ### **Real-World Applications**
 
-* **DeFAI Agents (via ArenAI):** Agents powered by off-chain AI models that autonomously allocate assets, hedge risks, or rebalance portfolios across chains, integrated directly into DeFi.
+* **DeFAI Agents:** Agents powered by off-chain AI models that autonomously allocate assets, hedge risks, or rebalance portfolios across chains, integrated directly into DeFi.
 * **DeSci Protocols:** Scientific research platforms can outsource high-performance modeling (e.g. protein folding, climate simulation) to Noosphere agents.
 * **On-Chain RWA Intelligence:** Tokenized real-world assets (real estate, receivables) gain real-time valuations, credit scores, or logistics tracking via AI models verified through Noosphere.
 * **Decentralized Compliance & KYC (with Booost):** AI agents trained on regulatory data assess AML risk or compliance patterns and return auditable scores. When paired with Booost’s proof-of-humanity, it enables dynamic, compliant onboarding across ecosystems.
