@@ -118,13 +118,24 @@ const { permissionId } = await user.grantSession({
 | Field | What it limits |
 | --- | --- |
 | `actions[]` | Which contract + function the agent may call. Anything else is rejected |
-| `spend` | Total of a token the agent may move through those actions, over the session's life |
+| `spend` | Total of a token the agent may move, over the session's life. Applies to **one** action per token — see the note below |
 | `usageLimit` | Number of operations |
 | `validUntil` / `validAfter` | Time window (Unix seconds) |
 | `valueLimit` | Native ETH per operation |
 
 Anything you leave out is unlimited — for an agent, set the contract, the function, the amount, and the
 time window.
+
+:::warning One capped function per token
+A `spend` cap is counted separately for each function, so it can sit on only **one** action per token —
+usually `transfer`. If a session allowed both `transfer` and `approve` on the same token under one cap, the
+agent could move the full amount through each.
+
+From `@hpp-io/aa-sdk` 0.4.2, `grantSession` throws when a second action on the same token would carry the cap.
+On earlier versions, allow only one function of a capped token in a session. If the agent really needs a
+second function on that token, set `spendLimit: false` on that action and give it its own `policies`, as
+`feeApproveAction` does below — an action with neither is unlimited.
+:::
 
 **Agent side:**
 
